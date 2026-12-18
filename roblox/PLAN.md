@@ -1,7 +1,7 @@
 # 🏝️ Roblox-Tycoon – Projektplan
 
 > **Status:** Nur Planung. Noch kein Code, noch kein Studio-Place.
-> **Thema:** Schwebende Insel-Fabrik ✅ · **Arbeitstitel:** *Sky Island Factory* (Name noch offen)
+> **Thema:** Schwebende Insel-Fabrik ✅ · **Name:** *Sky Island Factory* ✅ · **6 Spieler/Server** ✅ · **Mobile zuerst** ✅
 
 ---
 
@@ -16,7 +16,7 @@ Mit dem Geld kauft man die nächsten Teile, bis die Insel voll ist. Dann folgt d
 Dazu kommen **Überraschungen und Geheimnisse**: goldene Drops, Sternschnuppen-Regen und
 versteckte Easter Eggs, die man in einem Sammelbuch abhakt.
 
-**Zielgruppe:** Gelegenheitsspieler, auch Mobile. Kurze Sessions (10–20 min) sollen sich lohnen,
+**Zielgruppe:** Gelegenheitsspieler, **Mobile zuerst** (PC läuft natürlich mit). Kurze Sessions (10–20 min) sollen sich lohnen,
 lange Sessions sollen sich nach echtem Fortschritt anfühlen.
 
 ## 2. Core Loop
@@ -146,7 +146,7 @@ Wer mit anderen spielt, soll das sofort merken:
 | **Server-Ziel** | Beim Sternschnuppen-Regen sammeln alle zusammen, z. B. „50 Sterne“ | Ziel erreicht → alle bekommen 2 min ×2 statt 60 s |
 | **Besuch** | Die Insel eines Freundes besuchen, 1× pro Tag und Freund | kleiner Cash-Bonus für **beide** |
 | **Likes & Krone** | Inseln anderer Spieler im Spiel liken | Insel mit den meisten Likes im Server trägt eine Krone |
-| **Zu-zweit-Geheimnis** | Zwei Druckplatten auf der Spawn-Insel gleichzeitig betreten (neuer Vorschlag, Easter Egg #10) | Badge für beide |
+| **Zu-zweit-Geheimnis** | Zwei Druckplatten auf der Spawn-Insel gleichzeitig betreten (Easter Egg #10) | Badge für beide |
 | **Server-Ansagen** | Regenbogen-Drops, Rebirths, gefundene Geheimnisse | Anerkennung vor allen anderen |
 
 Je voller der Server, desto mehr passiert. Das ist der Grund, mit mehreren zu spielen, statt allein.
@@ -190,7 +190,7 @@ wir noch nicht. Vor dem Einbau prüfen und bis dahin weglassen.
 
 ## 6. 🥚 Easter Eggs & Geheimnisse
 
-> ✅ Alle 9 Ideen sind abgesegnet.
+> ✅ Alle 10 Ideen sind abgesegnet.
 
 Kern ist das **Sammelbuch „Entdeckungen“** mit leeren **???-Feldern**. Leere Felder machen
 neugierig. Jedes gefundene Geheimnis gibt ein **Roblox-Badge**, das für immer im Profil bleibt und
@@ -207,6 +207,7 @@ das man Freunden zeigen kann. Ein paar Felder haben einen kleinen Hinweistext, d
 | 7 | **Der Entwickler** | Irgendwo sitzt eine Entwickler-Figur mit wechselnden Sprüchen. Selten verrät sie einen Hinweis | Hinweise |
 | 8 | **Goldene Sternschnuppe** | 1 von 1 000 Sternschnuppen ist golden | Badge + Deko |
 | 9 | **Saison-Geheimnisse** | Nur zu bestimmten Zeiten, z. B. ein Schneemann im Dezember | Badge |
+| 10 | **Zu zweit** | Zwei Druckplatten auf der Spawn-Insel gleichzeitig betreten, geht nur mit einem zweiten Spieler | Badge für beide |
 
 Neue Geheimnisse lassen sich mit Updates einfach nachliefern. Das gibt einen Grund, nach jedem
 Update wieder reinzuschauen.
@@ -250,6 +251,16 @@ Deshalb nicht im Spiel:
 6. **`--!strict` überall**, gemeinsame Typen in `shared/Types.luau`.
 7. **Juice an einer Stelle.** Alle Effekte (Hochzählen, Ploppen, Münzflug, Vibration) liegen in
    einem Client-Modul `Juice.luau`, damit sich das Spielgefühl überall gleich anfühlt.
+8. **Spielstände mit ProfileStore** (Library von loleris). Session-Lock, Autosave und Schutz gegen
+   Duplizieren sind eingebaut. `PlayerData.luau` ist nur eine dünne Schicht darüber, damit der Rest
+   des Codes die Library nicht direkt kennt.
+9. **Platzhalter aus Code.** Bis echte Models fertig sind, erzeugt `Placeholders.luau` beim Start
+   einfache Klötze für jede Insel und jedes `ItemId` (Farbe nach Art: Erzeuger, Band, Veredler,
+   Deko). Ein echtes Model muss später nur **gleich heißen** und ersetzt den Platzhalter, ohne dass
+   sich am Code etwas ändert.
+10. **Mobile zuerst.** Buttons mindestens 48 × 48 px, UI mit Scale statt festen Pixeln, alles per
+    Touch bedienbar (Pads zum Drauflaufen statt Tasten), Effekte und Fake-Drops mit Obergrenze.
+    Getestet wird mit dem Handy-Emulator in Studio und auf einem echten Handy.
 
 ## 9. Das Gerüst (Ordnerstruktur, Rojo)
 
@@ -296,6 +307,7 @@ roblox/
 │       ├── Trials.luau       Gratis-Proben starten/beenden, „extra verdient“ mitzählen
 │       ├── Offers.luau       passendes Angebot zum richtigen Moment, Limits aus 15.4
     │       ├── Leaderstats.luau  leaderstats + globales Leaderboard
+│       ├── Placeholders.luau Klötze für Inseln und Teile erzeugen, solange es keine echten Models gibt
     │       └── DevCheats.luau    nur in Studio aktiv: Geld setzen, Events/Geheimnisse auslösen (QA)
     └── client/                 → StarterPlayerScripts.Client
         ├── init.client.luau      Bootstrap
@@ -318,7 +330,10 @@ roblox/
 > Hinweis: Der CI-Workflow muss unter `.github/workflows/` im **Repo-Root** liegen, nicht in
 > `roblox/`, sonst führt GitHub ihn nicht aus.
 
-### Studio-seitige Struktur (manuell gebaut)
+### Studio-seitige Struktur
+
+Am Anfang erzeugt `Placeholders.luau` alles hier aus Code. Echte Models in Studio ersetzen die
+Platzhalter nach und nach, sie müssen nur am gleichen Ort liegen und gleich heißen.
 
 ```text
 Workspace/
@@ -360,7 +375,8 @@ Profile {
 
 - **Speichern:** Session-Lock (kein Doppel-Join-Dupe), Autosave alle 120 s, Speichern beim
   Verlassen und in `BindToClose`, Retries mit Backoff.
-- **Offen:** fertige Library (ProfileStore) oder selbst gebaut (siehe unten).
+- **Umsetzung:** über ProfileStore (siehe Abschnitt 8, Punkt 8). Session-Lock und Autosave
+  übernimmt die Library, BindToClose und das Schema-Versioning bauen wir drumherum.
 
 ## 11. Remotes (komplette Liste)
 
@@ -414,7 +430,7 @@ Belohnung entscheidet trotzdem nur der Server beim Join des Freundes.
 | # | Ziel | Fertig, wenn … |
 | --- | --- | --- |
 | **M0** | Setup | Rojo verbindet, CI läuft, leerer Bootstrap startet ohne Fehler |
-| **M1** | Spielbarer Loop + Basis-Juice | 1 Insel, 5 Teile, Geld fließt, Kasse funktioniert, Kaufen fühlt sich gut an |
+| **M1** | Spielbarer Loop + Basis-Juice | 1 Platzhalter-Insel, 5 Teile, Geld fließt, Kasse funktioniert, Kaufen fühlt sich gut an |
 | **M2** | Speichern | Rejoin stellt Geld und Insel exakt wieder her |
 | **M3** | Multiplayer + Content | 6 Inseln, ~30 Teile, Meilenstein-Deko, keine Konflikte zwischen Spielern |
 | **M4** | Rebirth + Balancing | erster Durchlauf ~45–60 min, Rebirth fühlt sich lohnend an |
@@ -567,18 +583,22 @@ Geld nicht zurück. Deshalb kommen die Gamepässe aus Abschnitt 15 schon zum Lau
 - **Kleine Roblox-YouTuber/Streamer** anschreiben und ihnen einen Code für exklusive Deko geben.
   Ein Code-System kommt dafür in den Ideen-Pool.
 
-## 17. ❓ Offene Entscheidungen
+## 17. ✅ Entscheidungen
 
-1. **Name:** *Sky Island Factory* oder was anderes?
-2. **Spieler pro Server:** 6 (Standard) oder 8?
-3. **Speichern:** ProfileStore (bewährt, weniger Code) oder selbst gebaut (mehr Kontrolle, mehr Risiko)?
-   → Empfehlung: **ProfileStore**
-4. ✅ **Monetarisierung:** Gamepässe kommen zum Launch, mit Gratis-Probe und Vorschau (Abschnitt 15).
-5. **Plattform-Fokus:** Mobile zuerst (größere Buttons, Pads statt Tastatur) oder PC?
-6. **Team:** Baust du die Map/Models in Studio selbst, oder brauchen wir Platzhalter-Models aus Code?
-7. ✅ **Werbebudget:** ca. 350–600 $ bis inkl. Launch-Push (Abschnitt 16).
-8. **Easter Egg #10** (zu zweit, siehe 5.5): mit aufnehmen?
-9. **Shop:** Passen die Produkte aus 15.3? Weitere Skin-Themen?
+| # | Frage | Entscheidung |
+| --- | --- | --- |
+| 1 | Thema | Schwebende Insel-Fabrik |
+| 2 | Name | **Sky Island Factory**. Per Websuche kein Spiel mit genau diesem Namen gefunden, es gibt aber ähnliche Insel-/Fabrik-Spiele. Vor dem Veröffentlichen noch einmal direkt in der Roblox-Suche prüfen |
+| 3 | Spieler pro Server | **6** |
+| 4 | Speichern | **ProfileStore** |
+| 5 | Plattform | **Mobile zuerst** |
+| 6 | Models | **Erst Platzhalter aus Code**, echte Models ersetzen sie später (siehe Abschnitt 8, Punkt 9) |
+| 7 | Easter Eggs | alle **10** aus Abschnitt 6 |
+| 8 | Monetarisierung | Gamepässe zum Launch, mit Gratis-Probe und Vorschau (Abschnitt 15) |
+| 9 | Shop | wie in 15.3, Skins: **Kristall, Lava, Candy, Neon** |
+| 10 | Werbebudget | ca. **350–600 $** bis inkl. Launch-Push (Abschnitt 16) |
+
+Damit ist nichts mehr offen. Nächster Schritt wäre **M0 (Setup)**, sobald gebaut werden soll.
 
 ## 18. Quellen (Stand Dezember 2026)
 
