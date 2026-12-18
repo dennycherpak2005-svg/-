@@ -56,11 +56,12 @@ kommt regelmäßig an den nächsten Kauf-Buttons vorbei.
 - Sammelbuch „Entdeckungen“ mit Easter Eggs und Badges (siehe 6)
 - Zusammen spielen: Freundes-Bonus, Server-Ziele, Inseln besuchen und liken (siehe 5.5)
 - Freunde einladen mit Belohnung für beide Seiten (siehe 5.6)
+- Shop mit Gamepässen, Gratis-Probe und Vorschau auf der eigenen Insel (siehe 15), live zum Launch
 - Saison-Events nach Datum (Schnee im Dezember, Kürbisse an Halloween)
 
 ### Später (Ideen-Pool, nicht festgelegt)
-- Gamepässe (z. B. 2× Cash, Auto-Kasse) und Developer Products, nur nach den Regeln aus Abschnitt 7
 - Kleine Quests
+- Code-System für exklusive Deko (z. B. für YouTuber, siehe 16.5)
 - Helfer-NPCs oder Pets mit Boni
 - Zweite Insel-Zone / Biome
 
@@ -108,6 +109,8 @@ Diese Quellen laufen auf vier Zeitebenen gleichzeitig:
 
 ### 5.2 Immer ein Ziel in Reichweite
 - Ein **Fortschrittsbalken zum nächsten Teil** im HUD („noch 230 $“).
+- **Geist-Vorschau:** Das nächste Teil steht halb durchsichtig auf der Insel, bevor man es kauft.
+  Man sieht also schon, was man gleich bekommt.
 - Der **Kauf-Takt** ist am Anfang schnell (alle 20–40 s), damit man sofort im Flow ist, und wird
   langsam länger. Die Kurve steht in `Config/Economy`.
 - Der **Insel-Fortschritt** wird in % angezeigt. Bei **25 / 50 / 75 / 100 %** verändert sich die
@@ -221,10 +224,11 @@ Deshalb nicht im Spiel:
 - **Kein Zeitdruck bei Käufen mit Robux.** Kein „nur noch 5 Minuten!“, keine Fake-Knappheit.
 - **Pausen werden belohnt:** Offline-Einnahmen machen das Wiederkommen schön, statt Dauer-Grinden
   zu erzwingen.
+- **Proben ohne Druck:** Gratis-Proben und Angebote folgen festen Regeln (siehe 15.4).
 - **Einladen ohne Druck:** Nur ein Button, kein „Lade 3 Freunde ein, sonst geht's nicht weiter“.
   Wer allein spielt, kommt genauso durch, nur ohne die Extras.
 - **Ehrliche Werbung:** Icon, Thumbnails und Ads zeigen das echte Spiel. Nie „Gratis Robux“ oder
-  Dinge, die es im Spiel nicht gibt (siehe Abschnitt 15).
+  Dinge, die es im Spiel nicht gibt (siehe Abschnitt 16).
 
 ## 8. Technische Kernentscheidungen
 
@@ -269,7 +273,8 @@ roblox/
     │   │   ├── Luck.luau         Chancen: goldene Drops, Glückskauf, Kisten, Sternschnuppen
     │   │   ├── Rewards.luau      Tagesbelohnungen, Offline-Deckel
     │   │   ├── Secrets.luau      Liste der Geheimnisse: id, Name, Hinweis, BadgeId
-│   │   └── Social.luau       Freundes-Bonus, Server-Ziele, Einladungs-Belohnungen und -Limits
+│   │   ├── Social.luau       Freundes-Bonus, Server-Ziele, Einladungs-Belohnungen und -Limits
+│   │   └── Store.luau        Gamepass-/Produkt-IDs, Probezeiten, Angebots-Auslöser, Skins
     │   └── Util/
     │       ├── Formulas.luau     Preis-, Einkommen- und Rebirth-Formeln (pure, testbar)
     │       └── Format.luau       1.2K / 3.4M / 5.6B Zahlenformat
@@ -287,6 +292,9 @@ roblox/
     │       ├── Secrets.luau      Easter Eggs erkennen, Badges vergeben, Sammelbuch
     │       ├── Social.luau       Likes, Krone, Freundes-Bonus, Besuche, Server-Ziele, Ansagen
 │       ├── Referrals.luau    Einladungen auswerten (ReferredByPlayerId), Anti-Missbrauch, PendingReferrals
+│       ├── Store.luau        Gamepass-Besitz, ProcessReceipt, Skins wirklich setzen
+│       ├── Trials.luau       Gratis-Proben starten/beenden, „extra verdient“ mitzählen
+│       ├── Offers.luau       passendes Angebot zum richtigen Moment, Limits aus 15.4
     │       ├── Leaderstats.luau  leaderstats + globales Leaderboard
     │       └── DevCheats.luau    nur in Studio aktiv: Geld setzen, Events/Geheimnisse auslösen (QA)
     └── client/                 → StarterPlayerScripts.Client
@@ -300,6 +308,9 @@ roblox/
             ├── WelcomeBack.luau  Offline-Einnahmen-Popup, Tageskalender
             ├── DiscoveryBook.luau Sammelbuch mit ???-Feldern
             ├── Friends.luau      Einladen-Button (PromptGameInvite), Freundes-Bonus-Anzeige, „Dein Freund ist da!“
+            ├── Shop.luau         Shop-Fenster, Kauf-Prompts
+            ├── Preview.luau      Skin lokal auf der eigenen Insel anprobieren + Kamerafahrt
+            ├── OfferPopup.luau   Probe-Anzeige im HUD, Angebot nach der Probe
             ├── RebirthUI.luau    Bestätigungsdialog
             └── Notify.luau       Toasts und Server-Ansagen
 ```
@@ -338,6 +349,9 @@ Profile {
   referrals:    { referredBy: number?, starterClaimed: boolean,
                   invited: { [UserId]: true }, paidToday: number, paidDay: number }
   visits:       { [UserId]: number } ← letzter Besuchs-Bonus pro Freund (Tag)
+  store:        { skin: SkinId?, trialsUsed: { [PassId]: true },
+                  activeTrial: { passId, endsAt, extraEarned }?,
+                  offersShown: { [OfferId]: true }, receipts: { [PurchaseId]: true } }
   stats:        { playTime, joins, goldenDrops, buttonPresses }
   settings:     { music, sfx, vibration }
   lastSeen:     number (os.time)   ← für Offline-Einnahmen
@@ -359,6 +373,9 @@ Profile {
 | `Discovery` | Server → Client | SecretId | – |
 | `Notify` | Server → Client | Text, Typ | – |
 | `ReferralReward` | Server → Client | Art (Startpaket / Freund gebracht / Stufe), Freundesname | – |
+| `TrialState` | Server → Client | passId, endsAt, extraEarned | – |
+| `Offer` | Server → Client | offerId, passId/productId, Zahl für den Text | – |
+| `RequestTrial` | Client → Server | passId | Rate-Limit, gültige Id, nicht besessen, Probe noch nicht genutzt, ≥ 10 min gespielt |
 | `RequestRebirth` | Client → Server | (nichts) | Rate-Limit, genug Cash, Insel voll? |
 | `ClaimDaily` | Client → Server | (nichts) | Rate-Limit, heute schon abgeholt? |
 | `LikePlot` | Client → Server | PlotId | Rate-Limit, nicht die eigene Insel, 1× pro Insel und Tag |
@@ -374,6 +391,8 @@ Belohnung entscheidet trotzdem nur der Server beim Join des Freundes.
 - [ ] Touch-/Klick-Handler prüfen: gehört die Insel diesem Spieler? Steht er nah genug dran? Debounce
 - [ ] Zufall nur auf dem Server würfeln (`Random.new()` serverseitig)
 - [ ] Badges nur vom Server vergeben, nachdem das Geheimnis serverseitig erkannt wurde
+- [ ] `ProcessReceipt` idempotent (PurchaseId merken), erst speichern, dann `PurchaseGranted`
+- [ ] Gamepass-Besitz und Skins nur serverseitig, die Vorschau ändert nichts auf dem Server
 - [ ] Einladungs-Belohnung nur nach Server-Prüfung: neu im Spiel, 5 min gespielt, nicht selbst eingeladen, Tageslimit
 - [ ] `DevCheats` nur mit `RunService:IsStudio()` aktiv
 - [ ] StreamingEnabled an; fremde Inseln dürfen beim Client entladen werden
@@ -401,19 +420,96 @@ Belohnung entscheidet trotzdem nur der Server beim Join des Freundes.
 | **M4** | Rebirth + Balancing | erster Durchlauf ~45–60 min, Rebirth fühlt sich lohnend an |
 | **M5** | Überraschungen | goldene Drops, Sternschnuppen, Himmelskisten, Offline-Einnahmen, Tageskalender |
 | **M6** | Geheimnisse + Zusammen spielen | Sammelbuch, die ersten 5 Easter Eggs mit Badges, Freundes-Bonus, Server-Ziele, Likes |
-| **M7** | Soft-Launch | veröffentlicht, Einladungs-System live getestet (geht erst ab 1 Tag live), Kennzahlen aus Abschnitt 15 werden gemessen |
-| **M8** | Werbung | Retention-Ziele erreicht, dann Testkampagne und Launch-Push nach Abschnitt 15 |
+| **M7** | Soft-Launch | Shop mit Probe und Vorschau live, veröffentlicht, Einladungs-System live getestet (geht erst ab 1 Tag live), Kennzahlen aus Abschnitt 16 werden gemessen |
+| **M8** | Werbung | Retention-Ziele erreicht, dann Testkampagne und Launch-Push nach Abschnitt 16 |
 
 Reihenfolge ist bewusst: **erst Loop, dann Speichern, dann Content, dann Überraschungen.**
 Basis-Juice kommt aber schon in M1, weil man ohne ihn nicht beurteilen kann, ob der Loop Spaß macht.
 
-## 15. 📣 Werbung & Wachstum
+## 15. 💎 Monetarisierung: Ausprobieren statt Anpreisen
+
+**Idee:** Wie beim Website-Kunden, dem man zeigt, wie *seine eigene* Seite in schön aussehen
+könnte. Wir erzählen nicht, wie toll ein Gamepass ist, sondern lassen den Spieler ihn **auf seiner
+eigenen Insel erleben**. Wer etwas schon einmal hatte und gesehen hat, was es ihm bringt, kauft
+es viel eher.
+
+### 15.1 Warum das wirkt
+
+| Effekt | Was er bedeutet | So nutzen wir ihn |
+| --- | --- | --- |
+| **Besitztumseffekt** | Was man schon mal hatte, ist einem mehr wert | Gratis-Probe |
+| **Eigene Zahlen statt Werbesprüche** | „Du hast 48.2K extra verdient“ wirkt stärker als „2× Cash ist super“ | Probe-Zähler |
+| **Sich selbst damit sehen** | Man stellt sich das Ding nicht nur vor, man sieht es bei sich | Vorschau auf der eigenen Insel |
+| **Soziales Vorbild** | Was andere Cooles haben, will man auch | Skins sind für alle sichtbar, „Bei mir anprobieren“ |
+| **Der richtige Moment** | Ein Angebot, das genau jetzt ein Problem löst | Angebote nach Verhalten |
+
+### 15.2 Die vier Mechaniken
+
+**1. Gratis-Probe (10 min)** für Pässe mit Effekt (2× Cash, Auto-Kasse)
+- Einmal pro Pass und Account, frühestens nach 10 min Spielzeit angeboten.
+- Während der Probe zeigt das HUD: „×2 Probe · noch 7:32 · extra verdient: **+48.2K**“.
+- Am Ende ein ruhiges Popup: „In 10 Minuten hast du mit 2× Cash **48.2K extra** verdient.
+  Willst du das dauerhaft?“ **[Kaufen]** **[Nein danke]**
+
+**2. Vorschau auf der eigenen Insel** für Insel-Skins
+- Im Shop hat jeder Skin einen Button **„Bei mir anprobieren“**.
+- Die eigene Insel wechselt lokal in den Skin, nur der Spieler selbst sieht das. Die Kamera fliegt
+  einmal um die Insel, oben steht deutlich „Vorschau“.
+- Schließen → alles ist wie vorher. Kaufen → der Server setzt den Skin wirklich.
+
+**3. Bei anderen sehen, bei sich anprobieren**
+- Besucht man eine Insel mit Skin, erscheint dort ein kleiner Button „Bei mir anprobieren“.
+  Der springt direkt in die Vorschau aus Mechanik 2.
+
+**4. Zeigen, was dem Spieler gefällt**
+Das Spiel achtet darauf, wie jemand spielt, und bietet das Passende an:
+
+| Verhalten | Angebot |
+| --- | --- |
+| 50× zur Kasse gelaufen | „Auto-Kasse macht das für dich. 10 min gratis testen?“ |
+| viele Inseln besucht oder geliked | Skin-Vorschau |
+| lange Sessions, schon Rebirths gemacht | 2× Cash, Gratis-Probe |
+| beim Sternschnuppen-Regen viele Sterne gesammelt | „Sternschnuppen-Regen für alle starten“ (Developer Product) |
+
+Jedes Angebot kommt höchstens **einmal** als Popup, danach steht es nur noch im Shop.
+
+### 15.3 Shop-Inhalt (Vorschlag, Preise werden getestet)
+
+| Art | Produkt | Ausprobieren |
+| --- | --- | --- |
+| Gamepass | **2× Cash** | 10 min Gratis-Probe |
+| Gamepass | **Auto-Kasse** | 10 min Gratis-Probe |
+| Gamepass | **Insel-Skins:** Kristall, Lava, Candy, Neon | Vorschau auf der eigenen Insel |
+| Developer Product | **Sternschnuppen-Regen für den ganzen Server** | – alle profitieren, der Käufer bekommt eine Server-Ansage „Danke an …!“ |
+| Developer Product | **Cash-Paket** (skaliert mit dem eigenen Einkommen) | – |
+
+### 15.4 Regeln für Proben und Angebote
+- Die Probe ist klar als Probe markiert, das Ende steht von Anfang an fest.
+- Geld, das während der Probe verdient wurde, **bleibt**. Es wird nichts weggenommen.
+- Nach der Probe kommt **ein** Angebot **ohne Countdown**, und „Nein danke“ ist genauso groß wie „Kaufen“.
+- Wir sagen „Du hast 48.2K extra verdient“, nicht „Gleich verlierst du alles!“. Das Erste macht
+  Lust, das Zweite macht Druck.
+- In den ersten 10 Minuten kommt kein Angebot. Erst Spaß, dann Shop.
+- Höchstens ein Angebots-Popup alle 20 Minuten.
+- Die Vorschau ist reine Optik und deutlich als Vorschau markiert.
+
+### 15.5 Technik
+- **Gamepass-Besitz** prüft nur der Server (`MarketplaceService:UserOwnsGamePassAsync` beim Join,
+  `PromptGamePassPurchaseFinished` nach dem Kauf).
+- **Developer Products** laufen über `ProcessReceipt`: Die PurchaseId wird im Profil gemerkt,
+  damit nichts doppelt vergeben wird. Erst speichern, dann `PurchaseGranted` zurückgeben.
+- **Probe** läuft auf dem Server (Start, Ende). Wie viel sie extra gebracht hat, zählt
+  `Production.luau` mit.
+- **Vorschau** läuft nur auf dem Client: Skin-Teile lokal klonen, beim Schließen wieder entfernen.
+  Andere Spieler sehen davon nichts.
+
+## 16. 📣 Werbung & Wachstum
 
 **Grundregel:** Werbung bringt Leute ins Spiel, ob sie bleiben, entscheidet das Spiel. Deshalb
 erst messen, ob es Spaß macht, und dann Geld ausgeben. Werbung für ein Spiel, das die Leute
 nach 2 Minuten wieder verlassen, ist verbranntes Geld.
 
-### 15.1 Kennzahlen, bevor Geld fließt
+### 16.1 Kennzahlen, bevor Geld fließt
 Diese Werte zeigt das Creator Dashboard (Analytics). Die Ziele sind Faustregeln aus der
 Community, keine offiziellen Roblox-Werte.
 
@@ -424,7 +520,7 @@ Community, keine offiziellen Roblox-Werte.
 | Ø Session-Länge | wie lange ein Besuch dauert | ≥ 10 min |
 | Erster Kauf | Anteil, der in der ersten Minute etwas kauft | ≥ 90 % |
 
-### 15.2 Werbeformen bei Roblox (Ads Manager)
+### 16.2 Werbeformen bei Roblox (Ads Manager)
 
 | Format | Wo es erscheint | Wofür wir es nutzen |
 | --- | --- | --- |
@@ -441,21 +537,20 @@ Community, keine offiziellen Roblox-Werte.
 - Zum Mindestbudget widersprechen sich die Quellen (von ca. 1 Ad Credit bis 5 $). Das ist für uns
   egal, weil wir sowieso mehr einplanen.
 
-### 15.3 Budget-Plan in Phasen
+### 16.3 Budget-Plan in Phasen
 
 | Phase | Wann | Budget | Was passiert | Weiter, wenn … |
 | --- | --- | --- | --- | --- |
 | **0 Vorbereitung** | vor Launch | 0 € | Icon, 3–5 Thumbnails, kurzer Trailer, Beschreibung, Roblox-Gruppe, Discord | alles fertig |
-| **1 Soft-Launch** | Woche 1–2 | 0 € | Freunde, Gruppe, Devlog-Clips auf TikTok / YouTube Shorts, Einladungs-System läuft | Kennzahlen aus 15.1 erreicht |
+| **1 Soft-Launch** | Woche 1–2 | 0 € | Freunde, Gruppe, Devlog-Clips auf TikTok / YouTube Shorts, Einladungs-System läuft | Kennzahlen aus 16.1 erreicht |
 | **2 Testkampagne** | ca. Woche 3 | 50–100 $ | Sponsored Experiences, 10–20 $/Tag für 3–5 Tage, 2–3 Icon-Varianten gegeneinander | Klickrate ok **und** Werbe-Spieler bleiben ähnlich lange wie die anderen |
 | **3 Launch-Push** | zusammen mit großem Update/Event | 300–500 $ | 1–2 Wochen Sponsored + Search Ads | Einnahmen pro Spieler ≥ Kosten pro Spieler |
 | **4 Skalieren** | nur wenn es sich rechnet | flexibel | Budget erhöhen, solange ein Spieler mehr einbringt, als er kostet | – |
 
 **Gesamt bis inkl. Phase 3: ca. 350–600 $.** Ohne Gamepässe oder Developer Products kommt das
-Geld nicht zurück. Dann ist die Werbung eine reine Investition in Spielerzahlen (siehe Offene
-Entscheidung 4).
+Geld nicht zurück. Deshalb kommen die Gamepässe aus Abschnitt 15 schon zum Launch.
 
-### 15.4 Was eine Anzeige gut macht
+### 16.4 Was eine Anzeige gut macht
 - **Icon und Thumbnail entscheiden über den Klick:** bunte Insel, große Zahlen, ein goldener Drop,
   wenig Text, auf dem Handy gut lesbar. Varianten testen und die beste behalten.
 - **Die erste Minute muss sitzen.** Wer über Werbung kommt, kennt das Spiel nicht. Erster Kauf in
@@ -464,7 +559,7 @@ Entscheidung 4).
   die Roblox-Empfehlungen achten stark darauf, wie lange Spieler bleiben.
 - **Ehrlich bleiben:** nur zeigen, was es im Spiel wirklich gibt (siehe Abschnitt 7).
 
-### 15.5 Kostenlose Kanäle (laufen immer parallel)
+### 16.5 Kostenlose Kanäle (laufen immer parallel)
 - **Devlog-Clips:** „Ich baue ein Roblox-Spiel, Tag 1“ auf TikTok / YouTube Shorts.
   Kostet nichts und baut schon vor dem Launch Fans auf.
 - **Roblox-Gruppe + Discord** für Update-Ankündigungen und Feedback.
@@ -472,19 +567,20 @@ Entscheidung 4).
 - **Kleine Roblox-YouTuber/Streamer** anschreiben und ihnen einen Code für exklusive Deko geben.
   Ein Code-System kommt dafür in den Ideen-Pool.
 
-## 16. ❓ Offene Entscheidungen
+## 17. ❓ Offene Entscheidungen
 
 1. **Name:** *Sky Island Factory* oder was anderes?
 2. **Spieler pro Server:** 6 (Standard) oder 8?
 3. **Speichern:** ProfileStore (bewährt, weniger Code) oder selbst gebaut (mehr Kontrolle, mehr Risiko)?
    → Empfehlung: **ProfileStore**
-4. **Monetarisierung:** Gamepässe von Anfang an mitplanen oder erst nach dem Launch?
+4. ✅ **Monetarisierung:** Gamepässe kommen zum Launch, mit Gratis-Probe und Vorschau (Abschnitt 15).
 5. **Plattform-Fokus:** Mobile zuerst (größere Buttons, Pads statt Tastatur) oder PC?
 6. **Team:** Baust du die Map/Models in Studio selbst, oder brauchen wir Platzhalter-Models aus Code?
-7. **Werbebudget:** Passen ca. 350–600 $ bis inkl. Launch-Push, oder willst du mehr bzw. weniger einplanen?
+7. ✅ **Werbebudget:** ca. 350–600 $ bis inkl. Launch-Push (Abschnitt 16).
 8. **Easter Egg #10** (zu zweit, siehe 5.5): mit aufnehmen?
+9. **Shop:** Passen die Produkte aus 15.3? Weitere Skin-Themen?
 
-## 17. Quellen (Stand Dezember 2026)
+## 18. Quellen (Stand Dezember 2026)
 
 - Roblox Creator Docs – Friend referral system: https://create.roblox.com/docs/production/promotion/referral-system
 - Roblox Creator Docs – Player invite prompts: https://create.roblox.com/docs/production/promotion/invite-prompts
