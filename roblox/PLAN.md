@@ -140,6 +140,8 @@ Die Chancen stehen offen in der Config.
 
 ## 6. 🥚 Easter Eggs & Geheimnisse
 
+> ✅ Alle 9 Ideen sind abgesegnet.
+
 Kern ist das **Sammelbuch „Entdeckungen“** mit leeren **???-Feldern**. Leere Felder machen
 neugierig. Jedes gefundene Geheimnis gibt ein **Roblox-Badge**, das für immer im Profil bleibt und
 das man Freunden zeigen kann. Ein paar Felder haben einen kleinen Hinweistext, die anderen nicht.
@@ -353,4 +355,3 @@ Basis-Juice kommt aber schon in M1, weil man ohne ihn nicht beurteilen kann, ob 
 4. **Monetarisierung:** Gamepässe von Anfang an mitplanen oder erst nach dem Launch?
 5. **Plattform-Fokus:** Mobile zuerst (größere Buttons, Pads statt Tastatur) oder PC?
 6. **Team:** Baust du die Map/Models in Studio selbst, oder brauchen wir Platzhalter-Models aus Code?
-7. **Easter Eggs:** Welche aus Abschnitt 6 gefallen dir, welche fliegen raus, hast du eigene Ideen?
