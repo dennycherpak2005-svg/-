@@ -14,7 +14,8 @@ Mit dem Geld kauft man die nächsten Teile, bis die Insel voll ist. Dann folgt d
 **Rebirth**: alles zurücksetzen und mit einem dauerhaften Multiplikator neu starten.
 
 Dazu kommen **Überraschungen und Geheimnisse**: goldene Drops, Sternschnuppen-Regen und
-versteckte Easter Eggs, die man in einem Sammelbuch abhakt.
+versteckte Easter Eggs, die man in einem Sammelbuch abhakt. Auf der **Boss-Wolke** kämpfen alle
+zusammen gegen **Mini-Bosse** und holen sich Ausrüstung und Loot.
 
 **Zielgruppe:** Gelegenheitsspieler, **Mobile zuerst** (PC läuft natürlich mit). Kurze Sessions (10–20 min) sollen sich lohnen,
 lange Sessions sollen sich nach echtem Fortschritt anfühlen.
@@ -56,12 +57,18 @@ kommt regelmäßig an den nächsten Kauf-Buttons vorbei.
 - Sammelbuch „Entdeckungen“ mit Easter Eggs und Badges (siehe 6)
 - Zusammen spielen: Freundes-Bonus, Server-Ziele, Inseln besuchen und liken (siehe 5.5)
 - Freunde einladen mit Belohnung für beide Seiten (siehe 5.6)
-- Shop mit Gamepässen, Gratis-Probe und Vorschau auf der eigenen Insel (siehe 15), live zum Launch
+- Shop mit Gamepässen, Gratis-Probe und Vorschau auf der eigenen Insel (siehe 16), live zum Launch
 - Saison-Events nach Datum (Schnee im Dezember, Kürbisse an Halloween)
+
+### Großes Update „Sturmwolken“ (nach dem Soft-Launch, zum Werbe-Push)
+- Boss-Wolke mit den ersten 2 Mini-Bossen (Rost-Golem, Sturmkrähe) (siehe 7)
+- Ausrüstung mit 3 Slots, Werkbank zum Craften und Verschmelzen
+- Loot mit Seltenheiten, Glücks-Garantie und Lichtsäulen-Moment
+- Weitere Bosse (Lava-Schnecke, Kristall-Wächter, Wolkenkönig) kommen als eigene Updates
 
 ### Später (Ideen-Pool, nicht festgelegt)
 - Kleine Quests
-- Code-System für exklusive Deko (z. B. für YouTuber, siehe 16.5)
+- Code-System für exklusive Deko (z. B. für YouTuber, siehe 17.5)
 - Helfer-NPCs oder Pets mit Boni
 - Zweite Insel-Zone / Biome
 
@@ -94,6 +101,7 @@ Diese Quellen laufen auf vier Zeitebenen gleichzeitig:
 | Juice | Sekunden | Münzen fliegen, Sounds, Teile ploppen rein | 5.1 |
 | Nächstes Ziel | Minuten | Fortschrittsbalken, leuchtendes Pad, Insel wächst | 5.2 |
 | Überraschung | Session | goldene Drops, Sternschnuppen, Himmelskisten | 5.3 |
+| Loot | jeder Boss-Sieg | Truhe platzt auf, Lichtsäule in Seltenheitsfarbe | 7.5 |
 | Wiederkommen | Tage | Offline-Einnahmen, Tagesbelohnung, Sammelbuch, Freunde | 5.4–6 |
 
 ### 5.1 Juice: jede Aktion fühlt sich gut an
@@ -209,10 +217,105 @@ das man Freunden zeigen kann. Ein paar Felder haben einen kleinen Hinweistext, d
 | 9 | **Saison-Geheimnisse** | Nur zu bestimmten Zeiten, z. B. ein Schneemann im Dezember | Badge |
 | 10 | **Zu zweit** | Zwei Druckplatten auf der Spawn-Insel gleichzeitig betreten, geht nur mit einem zweiten Spieler | Badge für beide |
 
+Dazu kommt im Sammelbuch das **Bestiarium**: eine Seite pro Mini-Boss, die beim ersten Sieg
+aufgedeckt wird (siehe 7.4).
+
 Neue Geheimnisse lassen sich mit Updates einfach nachliefern. Das gibt einen Grund, nach jedem
 Update wieder reinzuschauen.
 
-## 7. ⚖️ Fair bleiben (bewusste Grenzen)
+## 7. ⚔️ Mini-Bosse, Ausrüstung & Loot
+
+**Idee:** Über den Inseln ziehen Sturmwolken auf. Auf der **Boss-Wolke** in der Mitte der Map
+erscheinen regelmäßig Mini-Bosse, die alle Spieler im Server **zusammen** besiegen. Jeder bekommt
+seinen **eigenen Loot**: Ausrüstung zum Kämpfen und Materialien, die die eigene Fabrik stärker
+machen. Kampf und Tycoon hängen also zusammen, und der Kampf fühlt sich nicht wie ein angeklebtes
+zweites Spiel an.
+
+### 7.1 Der Boss-Loop
+
+```
+ Fabrik verdient Cash ───────► bessere Ausrüstung craften
+        ▲                                 │
+        │                                 ▼
+ Boss-Material schaltet          Mini-Boss besiegen (zusammen)
+ Spezial-Teile für die Insel ◄── Loot: Material + Ausrüstung
+```
+
+### 7.2 Die Mini-Bosse
+
+| Stufe | Boss | Freigeschaltet bei | Mechanik (so weicht man aus) | Material |
+| --- | --- | --- | --- | --- |
+| 1 | **Rost-Golem** | Insel 25 % | Stampft, rote Schockwellen-Ringe laufen über den Boden → drüberspringen | Zahnräder ⚙️ |
+| 2 | **Sturmkrähe** | Insel 75 % | Fliegt und wirft Blitzfedern, landet zum Verschnaufen und ist nur dann verwundbar | Sturmfedern 🪶 |
+| 3 | **Lava-Schnecke** | 1. Rebirth | Hinterlässt eine Lava-Spur, vorne harter Panzer, Schaden nur von hinten | Lava-Kerne 🔥 |
+| 4 | **Kristall-Wächter** | 3 Rebirths | Teilt sich bei 50 % Leben in drei kleine Wächter | Kristalle 💎 |
+| 5 | **Wolkenkönig** | 5 Rebirths, nur beim Sternschnuppen-Regen | Mehrere Phasen, ruft Sturmkrähen zu Hilfe | Kronensplitter 👑 |
+
+- **Takt:** Alle ~10 min erscheint ein Boss auf der Boss-Wolke, dazu eine Ansage an den ganzen
+  Server („⚡ Der Rost-Golem ist erschienen!“). Hin kommt man per Sprungpad von der Spawn-Insel.
+- **Welcher Boss?** Reihum alle Bosse, die mindestens ein Spieler im Server freigeschaltet hat.
+  Der Rost-Golem kommt mindestens jedes zweite Mal, damit Neue auch mitmachen können. Wer einen
+  Boss noch nicht freigeschaltet hat, sieht „Ab Insel 75 %“ und kann zuschauen.
+- **Leben wächst mit der Zahl der Kämpfer.** Allein schaffbar, zu sechst trotzdem spannend.
+- **Fair auf dem Handy:** Jeder Angriff wird 1 s vorher angezeigt (rote Fläche am Boden).
+  Ausweichen heißt rauslaufen oder springen.
+- **K.o. ist harmlos:** kurz umgefallen, nach 5 s wieder am Arena-Rand. Es geht nichts verloren.
+- **Kampfdauer:** Ziel 60–120 s.
+
+### 7.3 Ausrüstung
+
+| Slot | Wirkt auf | Beispiele (aufsteigend) |
+| --- | --- | --- |
+| **Werkzeug** (Waffe) | Schaden und Angriffstempo | Schraubenschlüssel → Hammer → Blitz-Bohrer → Lava-Hammer → Kristall-Klinge |
+| **Overall** (Rüstung) | Leben | Arbeiter-Overall → Sturm-Mantel → Lava-Rüstung → Kristall-Panzer |
+| **Talisman** | **die Fabrik:** +% Einkommen, schnellere Kasse, mehr goldene Drops | Glücks-Zahnrad, Sturmfeder-Amulett, Lava-Herz, Kristall-Auge |
+
+**Seltenheiten:** Gewöhnlich (grau) · Selten (blau) · Episch (lila) · Legendär (gold) ·
+Mythisch (Regenbogen). Höhere Seltenheit heißt bessere Werte und schönerer Look.
+
+**Werkbank** (kaufbares Teil auf der eigenen Insel):
+- **Craften:** Material + Cash → ein bestimmtes Teil, ganz ohne Zufall. Es gibt also immer einen
+  sicheren Weg zum Ziel.
+- **Verschmelzen:** 3 gleiche Teile → 1 Teil eine Seltenheit höher. Doppelte Drops sind nie wertlos.
+
+### 7.4 Loot
+
+- **Jeder bekommt seinen eigenen Loot**, niemand kann einem etwas wegschnappen. Damit AFK-Spieler
+  nicht mitkassieren, muss man mindestens 5 % des Schadens gemacht oder 30 s aktiv mitgekämpft haben.
+- **Pro Sieg:** Cash (wächst mit dem eigenen Einkommen), 2–5 Boss-Material und in 50 % der Siege
+  ein Ausrüstungsteil:
+
+| Seltenheit | Chance, wenn Ausrüstung droppt (Startwert) |
+| --- | --- |
+| Gewöhnlich | 60 % |
+| Selten | 28 % |
+| Episch | 9 % |
+| Legendär | 2,7 % |
+| Mythisch | 0,3 % |
+
+- **Glücks-Garantie:** Spätestens beim 15. Sieg über denselben Boss ohne Episch gibt es garantiert
+  Episch, spätestens beim 60. Legendär. Pech hat also eine Obergrenze. Der Zähler steht sichtbar
+  im Inventar („Legendär garantiert in 12 Siegen“), das ist gleich das nächste Ziel.
+- **Erster Sieg** über jeden Boss: garantiert ein seltenes Teil, ein Badge und ein Eintrag im
+  **Bestiarium** (neue Seite im Sammelbuch).
+- **Spezial-Teile für die Insel** aus Boss-Material, z. B. der „Lava-Veredler“ (×3 Wert, kostet
+  20 Lava-Kerne + Cash). So bringt Kämpfen die Fabrik weiter.
+
+### 7.5 Der Loot-Moment (Juice)
+- Die Truhe fällt vom Boss, wackelt und platzt auf.
+- Eine **Lichtsäule in der Farbe der Seltenheit** schießt hoch. Man sieht schon von Weitem,
+  was jemand bekommen hat.
+- Jede Seltenheit hat einen eigenen Sound, Legendär und Mythisch dazu kurze Zeitlupe und Kamerazoom.
+- Server-Ansage bei Legendär und Mythisch („🌈 … hat die Kristall-Klinge gefunden!“).
+- Im Kampf: Schadenszahlen fliegen hoch, der Boss blinkt bei Treffern weiß, bei kritischen Treffern
+  wackelt kurz die Kamera, oben läuft der Boss-Lebensbalken.
+
+### 7.6 Regeln
+- Ausrüstung und Boss-Loot sind **nur erspielbar**, nie mit Robux, auch nicht als „Glücks-Boost“.
+  Nur so fühlt sich ein erkämpftes Teil wirklich wertvoll an.
+- Alle Chancen stehen in der Config und sind im Spiel über einen Info-Button an der Truhe einsehbar.
+
+## 8. ⚖️ Fair bleiben (bewusste Grenzen)
 
 Das Ziel: Die Leute **kommen gern wieder**, weil es Spaß macht, und nicht, weil sie nicht aufhören
 können. Das hat auch einen praktischen Grund. Ein großer Teil der Roblox-Spieler ist minderjährig,
@@ -220,18 +323,19 @@ Roblox hat strenge Regeln zur Monetarisierung, und Eltern wie Spieler merken Abz
 Das gibt schlechte Bewertungen und die Spieler sind weg.
 
 Deshalb nicht im Spiel:
-- **Keine bezahlten Zufallsboxen** (Lootboxen). Alles mit Zufall aus Abschnitt 5.3 ist kostenlos.
+- **Keine bezahlten Zufallsboxen** (Lootboxen). Alles mit Zufall aus 5.3 und 7.4 ist kostenlos.
 - **Keine Strafen fürs Nicht-Einloggen.** Kein Streak, der verfällt, keine „deine Fabrik geht kaputt“-Mechanik.
 - **Kein Zeitdruck bei Käufen mit Robux.** Kein „nur noch 5 Minuten!“, keine Fake-Knappheit.
 - **Pausen werden belohnt:** Offline-Einnahmen machen das Wiederkommen schön, statt Dauer-Grinden
   zu erzwingen.
-- **Proben ohne Druck:** Gratis-Proben und Angebote folgen festen Regeln (siehe 15.4).
+- **Loot nur erspielen:** Ausrüstung und Boss-Loot gibt es nie für Robux (siehe 7.6).
+- **Proben ohne Druck:** Gratis-Proben und Angebote folgen festen Regeln (siehe 16.4).
 - **Einladen ohne Druck:** Nur ein Button, kein „Lade 3 Freunde ein, sonst geht's nicht weiter“.
   Wer allein spielt, kommt genauso durch, nur ohne die Extras.
 - **Ehrliche Werbung:** Icon, Thumbnails und Ads zeigen das echte Spiel. Nie „Gratis Robux“ oder
-  Dinge, die es im Spiel nicht gibt (siehe Abschnitt 16).
+  Dinge, die es im Spiel nicht gibt (siehe Abschnitt 17).
 
-## 8. Technische Kernentscheidungen
+## 9. Technische Kernentscheidungen
 
 1. **Server-autoritativ.** Geld, Käufe, Rebirth und alle Zufallsereignisse entscheidet nur der
    Server. Der Client schickt nie Preise oder Beträge, er stellt höchstens Anfragen wie „Rebirth bitte“.
@@ -255,14 +359,18 @@ Deshalb nicht im Spiel:
    Duplizieren sind eingebaut. `PlayerData.luau` ist nur eine dünne Schicht darüber, damit der Rest
    des Codes die Library nicht direkt kennt.
 9. **Platzhalter aus Code.** Bis echte Models fertig sind, erzeugt `Placeholders.luau` beim Start
-   einfache Klötze für jede Insel und jedes `ItemId` (Farbe nach Art: Erzeuger, Band, Veredler,
+   einfache Klötze für jede Insel, jedes `ItemId` und jeden Boss (Farbe nach Art: Erzeuger, Band, Veredler,
    Deko). Ein echtes Model muss später nur **gleich heißen** und ersetzt den Platzhalter, ohne dass
    sich am Code etwas ändert.
 10. **Mobile zuerst.** Buttons mindestens 48 × 48 px, UI mit Scale statt festen Pixeln, alles per
     Touch bedienbar (Pads zum Drauflaufen statt Tasten), Effekte und Fake-Drops mit Obergrenze.
     Getestet wird mit dem Handy-Emulator in Studio und auf einem echten Handy.
+11. **Kampf server-autoritativ.** Der Client schickt nur „ich greife an“. Cooldown, Reichweite,
+    Treffer und Schaden prüft und rechnet der Server. Bosse gehören dem Server
+    (`SetNetworkOwner(nil)`), Treffer werden per räumlicher Abfrage (`GetPartBoundsInRadius`)
+    gesucht statt mit `Touched`. Loot, Item-IDs und Glücks-Zähler erzeugt nur der Server.
 
-## 9. Das Gerüst (Ordnerstruktur, Rojo)
+## 10. Das Gerüst (Ordnerstruktur, Rojo)
 
 Code wird mit **Rojo** aus dem Repo nach Studio synchronisiert. Map, Inseln und Models werden in
 Studio gebaut und als Place-Datei gesichert (nicht über Rojo).
@@ -285,10 +393,14 @@ roblox/
     │   │   ├── Rewards.luau      Tagesbelohnungen, Offline-Deckel
     │   │   ├── Secrets.luau      Liste der Geheimnisse: id, Name, Hinweis, BadgeId
 │   │   ├── Social.luau       Freundes-Bonus, Server-Ziele, Einladungs-Belohnungen und -Limits
-│   │   └── Store.luau        Gamepass-/Produkt-IDs, Probezeiten, Angebots-Auslöser, Skins
+│   │   ├── Store.luau        Gamepass-/Produkt-IDs, Probezeiten, Angebots-Auslöser, Skins
+│   │   ├── Bosses.luau       Leben, Angriffe, Freischaltung, Spawn-Takt
+│   │   ├── Gear.luau         Ausrüstung, Seltenheiten, Werte, Werkbank-Rezepte
+│   │   └── Loot.luau         Loot-Tabellen, Chancen, Glücks-Garantie
     │   └── Util/
     │       ├── Formulas.luau     Preis-, Einkommen- und Rebirth-Formeln (pure, testbar)
-    │       └── Format.luau       1.2K / 3.4M / 5.6B Zahlenformat
+    │       ├── Format.luau       1.2K / 3.4M / 5.6B Zahlenformat
+│       └── Combat.luau       Schadens- und Lebensformeln (pure, testbar)
     ├── server/                 → ServerScriptService.Server
     │   ├── init.server.luau      Bootstrap (lädt Systems, init → start)
     │   └── Systems/
@@ -305,8 +417,12 @@ roblox/
 │       ├── Referrals.luau    Einladungen auswerten (ReferredByPlayerId), Anti-Missbrauch, PendingReferrals
 │       ├── Store.luau        Gamepass-Besitz, ProcessReceipt, Skins wirklich setzen
 │       ├── Trials.luau       Gratis-Proben starten/beenden, „extra verdient“ mitzählen
-│       ├── Offers.luau       passendes Angebot zum richtigen Moment, Limits aus 15.4
+│       ├── Offers.luau       passendes Angebot zum richtigen Moment, Limits aus 16.4
     │       ├── Leaderstats.luau  leaderstats + globales Leaderboard
+│       ├── Bosses.luau       Spawn-Takt, Boss-KI als Zustandsautomat, Angriffe mit Vorwarnung, Schaden pro Spieler zählen
+│       ├── Combat.luau       Angriffe prüfen, Treffer berechnen, Spieler-Leben und K.o.
+│       ├── Loot.luau         Loot würfeln, Glücks-Garantie, erster Sieg, persönliche Truhen
+│       ├── Gear.luau         Inventar, ausrüsten, craften, verschmelzen
 │       ├── Placeholders.luau Klötze für Inseln und Teile erzeugen, solange es keine echten Models gibt
     │       └── DevCheats.luau    nur in Studio aktiv: Geld setzen, Events/Geheimnisse auslösen (QA)
     └── client/                 → StarterPlayerScripts.Client
@@ -323,6 +439,10 @@ roblox/
             ├── Shop.luau         Shop-Fenster, Kauf-Prompts
             ├── Preview.luau      Skin lokal auf der eigenen Insel anprobieren + Kamerafahrt
             ├── OfferPopup.luau   Probe-Anzeige im HUD, Angebot nach der Probe
+            ├── CombatInput.luau  großer Angriffs-Button fürs Handy, Ausweichen
+            ├── BossFX.luau       Vorwarnungen am Boden, Boss-Lebensbalken, Schadenszahlen
+            ├── LootReveal.luau   Truhe, Lichtsäule, Zeitlupe bei Legendär
+            ├── Inventory.luau    Ausrüstung, Werkbank, Glücks-Zähler
             ├── RebirthUI.luau    Bestätigungsdialog
             └── Notify.luau       Toasts und Server-Ansagen
 ```
@@ -339,6 +459,7 @@ Platzhalter nach und nach, sie müssen nur am gleichen Ort liegen und gleich hei
 Workspace/
 ├── Plots/
 │   └── Plot1 … Plot6          leere Insel + Attribute: PlotId, OwnerUserId
+├── BossArena/                 Boss-Wolke: Spawnpunkt, Arena-Rand zum Wiedereinsteigen, Sprungpad
 └── Secrets/                   Ente, verlorene Insel, roter Knopf, Statuen …
                                (Attribut SecretId, Logik steckt in Secrets.luau)
 ServerStorage/
@@ -349,7 +470,7 @@ ReplicatedStorage/
 └── Assets/                    Drop-Meshes, Sounds, Partikel, Konfetti (Client braucht sie)
 ```
 
-## 10. Datenmodell (Profil v1)
+## 11. Datenmodell (Profil v1)
 
 ```text
 Profile {
@@ -369,16 +490,21 @@ Profile {
                   offersShown: { [OfferId]: true }, receipts: { [PurchaseId]: true } }
   stats:        { playTime, joins, goldenDrops, buttonPresses }
   settings:     { music, sfx, vibration }
+  gear:         { items: { [ItemUid]: { id, rarity } },   ← max. 100 Teile
+                  equipped: { tool, suit, charm },
+                  materials: { gears, feathers, lavaCores, crystals, crownShards },
+                  pity: { [BossId]: { epic: number, legendary: number } },
+                  bossKills: { [BossId]: number } }
   lastSeen:     number (os.time)   ← für Offline-Einnahmen
 }
 ```
 
 - **Speichern:** Session-Lock (kein Doppel-Join-Dupe), Autosave alle 120 s, Speichern beim
   Verlassen und in `BindToClose`, Retries mit Backoff.
-- **Umsetzung:** über ProfileStore (siehe Abschnitt 8, Punkt 8). Session-Lock und Autosave
+- **Umsetzung:** über ProfileStore (siehe Abschnitt 9, Punkt 8). Session-Lock und Autosave
   übernimmt die Library, BindToClose und das Schema-Versioning bauen wir drumherum.
 
-## 11. Remotes (komplette Liste)
+## 12. Remotes (komplette Liste)
 
 | Name | Richtung | Payload | Server-Check |
 | --- | --- | --- | --- |
@@ -391,6 +517,13 @@ Profile {
 | `ReferralReward` | Server → Client | Art (Startpaket / Freund gebracht / Stufe), Freundesname | – |
 | `TrialState` | Server → Client | passId, endsAt, extraEarned | – |
 | `Offer` | Server → Client | offerId, passId/productId, Zahl für den Text | – |
+| `BossState` | Server → Client | bossId, Leben, Phase, angekündigte Angriffe (Ort, Zeitpunkt) | – |
+| `HitFeedback` | Server → Client | Schaden, kritisch?, Ort (gebündelt pro Tick) | – |
+| `LootDrop` | Server → Client | Teile, Material, Seltenheit | – |
+| `Attack` | Client → Server | (nichts) | Rate-Limit, Werkzeug-Cooldown, Spieler lebt und ist in der Arena, Boss in Reichweite |
+| `EquipItem` | Client → Server | itemUid | gehört dem Spieler, passender Slot |
+| `CraftItem` | Client → Server | recipeId | gültiges Rezept, genug Material und Cash, Inventar nicht voll |
+| `MergeItems` | Client → Server | 3 itemUids | gehören dem Spieler, gleiches Teil, nicht ausgerüstet |
 | `RequestTrial` | Client → Server | passId | Rate-Limit, gültige Id, nicht besessen, Probe noch nicht genutzt, ≥ 10 min gespielt |
 | `RequestRebirth` | Client → Server | (nichts) | Rate-Limit, genug Cash, Insel voll? |
 | `ClaimDaily` | Client → Server | (nichts) | Rate-Limit, heute schon abgeholt? |
@@ -400,7 +533,7 @@ Käufe, Kassieren, Sterne, Kisten und Geheimnisse brauchen **kein** Remote, das 
 Touch/Klick auf dem Server. Das Einladungsfenster öffnet der Client direkt bei Roblox, die
 Belohnung entscheidet trotzdem nur der Server beim Join des Freundes.
 
-## 12. Sicherheit & Performance (Checkliste)
+## 13. Sicherheit & Performance (Checkliste)
 
 - [ ] Kein Client-Wert wird als Wahrheit übernommen (Preise, Beträge, ItemIds nur gegen Config prüfen)
 - [ ] Jeder Remote-Handler geht durch Rate-Limit + Typ-Validierung in `Net.luau`
@@ -409,6 +542,11 @@ Belohnung entscheidet trotzdem nur der Server beim Join des Freundes.
 - [ ] Badges nur vom Server vergeben, nachdem das Geheimnis serverseitig erkannt wurde
 - [ ] `ProcessReceipt` idempotent (PurchaseId merken), erst speichern, dann `PurchaseGranted`
 - [ ] Gamepass-Besitz und Skins nur serverseitig, die Vorschau ändert nichts auf dem Server
+- [ ] `Attack`: Der Client sagt nie, wen er trifft oder wie viel Schaden er macht
+- [ ] Loot, Item-IDs (`HttpService:GenerateGUID`) und Glücks-Zähler nur auf dem Server
+- [ ] Craften und Verschmelzen in einem Schritt im Profil (alte Teile raus, neues rein), damit nichts dupliziert wird
+- [ ] Inventar-Obergrenze (100 Teile), damit das Profil nicht unbegrenzt wächst
+- [ ] Max. 1 Boss gleichzeitig, Projektile mit Obergrenze, Vorwarnungen nur auf dem Client gezeichnet
 - [ ] Einladungs-Belohnung nur nach Server-Prüfung: neu im Spiel, 5 min gespielt, nicht selbst eingeladen, Tageslimit
 - [ ] `DevCheats` nur mit `RunService:IsStudio()` aktiv
 - [ ] StreamingEnabled an; fremde Inseln dürfen beim Client entladen werden
@@ -416,7 +554,7 @@ Belohnung entscheidet trotzdem nur der Server beim Join des Freundes.
 - [ ] Production-Tick: ein Loop für alle Spieler, nicht ein Loop pro Erzeuger
 - [ ] Partikel und Fake-Drops haben ein Limit pro Client (Handys!)
 
-## 13. Tooling & Tests
+## 14. Tooling & Tests
 
 - **Rojo** (Code-Sync), **Wally** (Pakete), **Selene** (Lint), **StyLua** (Format)
 - **GitHub Actions:** Lint + Format-Check bei jedem Push
@@ -425,7 +563,7 @@ Belohnung entscheidet trotzdem nur der Server beim Join des Freundes.
 - **Gefühls-Test:** Leute spielen lassen, ohne etwas zu erklären, und zuschauen, wann sie lächeln
   und wann sie sich langweilen. Daraus wird der Kauf-Takt nachjustiert.
 
-## 14. Meilensteine
+## 15. Meilensteine
 
 | # | Ziel | Fertig, wenn … |
 | --- | --- | --- |
@@ -436,20 +574,22 @@ Belohnung entscheidet trotzdem nur der Server beim Join des Freundes.
 | **M4** | Rebirth + Balancing | erster Durchlauf ~45–60 min, Rebirth fühlt sich lohnend an |
 | **M5** | Überraschungen | goldene Drops, Sternschnuppen, Himmelskisten, Offline-Einnahmen, Tageskalender |
 | **M6** | Geheimnisse + Zusammen spielen | Sammelbuch, die ersten 5 Easter Eggs mit Badges, Freundes-Bonus, Server-Ziele, Likes |
-| **M7** | Soft-Launch | Shop mit Probe und Vorschau live, veröffentlicht, Einladungs-System live getestet (geht erst ab 1 Tag live), Kennzahlen aus Abschnitt 16 werden gemessen |
-| **M8** | Werbung | Retention-Ziele erreicht, dann Testkampagne und Launch-Push nach Abschnitt 16 |
+| **M7** | Soft-Launch | Shop mit Probe und Vorschau live, veröffentlicht, Einladungs-System live getestet (geht erst ab 1 Tag live), Kennzahlen aus Abschnitt 17 werden gemessen |
+| **M8** | Update „Sturmwolken“ | Boss-Wolke, Rost-Golem + Sturmkrähe, Ausrüstung, Werkbank, Loot-Moment, Kampf auf dem Handy getestet |
+| **M9** | Werbung | Retention-Ziele erreicht, Testkampagne, dann Launch-Push **zusammen mit dem Update „Sturmwolken“** (Abschnitt 17) |
+| **M10+** | Boss-Updates | je ein neuer Boss pro Update: Lava-Schnecke, Kristall-Wächter, Wolkenkönig |
 
 Reihenfolge ist bewusst: **erst Loop, dann Speichern, dann Content, dann Überraschungen.**
 Basis-Juice kommt aber schon in M1, weil man ohne ihn nicht beurteilen kann, ob der Loop Spaß macht.
 
-## 15. 💎 Monetarisierung: Ausprobieren statt Anpreisen
+## 16. 💎 Monetarisierung: Ausprobieren statt Anpreisen
 
 **Idee:** Wie beim Website-Kunden, dem man zeigt, wie *seine eigene* Seite in schön aussehen
 könnte. Wir erzählen nicht, wie toll ein Gamepass ist, sondern lassen den Spieler ihn **auf seiner
 eigenen Insel erleben**. Wer etwas schon einmal hatte und gesehen hat, was es ihm bringt, kauft
 es viel eher.
 
-### 15.1 Warum das wirkt
+### 16.1 Warum das wirkt
 
 | Effekt | Was er bedeutet | So nutzen wir ihn |
 | --- | --- | --- |
@@ -459,7 +599,7 @@ es viel eher.
 | **Soziales Vorbild** | Was andere Cooles haben, will man auch | Skins sind für alle sichtbar, „Bei mir anprobieren“ |
 | **Der richtige Moment** | Ein Angebot, das genau jetzt ein Problem löst | Angebote nach Verhalten |
 
-### 15.2 Die vier Mechaniken
+### 16.2 Die vier Mechaniken
 
 **1. Gratis-Probe (10 min)** für Pässe mit Effekt (2× Cash, Auto-Kasse)
 - Einmal pro Pass und Account, frühestens nach 10 min Spielzeit angeboten.
@@ -489,7 +629,7 @@ Das Spiel achtet darauf, wie jemand spielt, und bietet das Passende an:
 
 Jedes Angebot kommt höchstens **einmal** als Popup, danach steht es nur noch im Shop.
 
-### 15.3 Shop-Inhalt (Vorschlag, Preise werden getestet)
+### 16.3 Shop-Inhalt (Vorschlag, Preise werden getestet)
 
 | Art | Produkt | Ausprobieren |
 | --- | --- | --- |
@@ -499,7 +639,7 @@ Jedes Angebot kommt höchstens **einmal** als Popup, danach steht es nur noch im
 | Developer Product | **Sternschnuppen-Regen für den ganzen Server** | – alle profitieren, der Käufer bekommt eine Server-Ansage „Danke an …!“ |
 | Developer Product | **Cash-Paket** (skaliert mit dem eigenen Einkommen) | – |
 
-### 15.4 Regeln für Proben und Angebote
+### 16.4 Regeln für Proben und Angebote
 - Die Probe ist klar als Probe markiert, das Ende steht von Anfang an fest.
 - Geld, das während der Probe verdient wurde, **bleibt**. Es wird nichts weggenommen.
 - Nach der Probe kommt **ein** Angebot **ohne Countdown**, und „Nein danke“ ist genauso groß wie „Kaufen“.
@@ -509,7 +649,7 @@ Jedes Angebot kommt höchstens **einmal** als Popup, danach steht es nur noch im
 - Höchstens ein Angebots-Popup alle 20 Minuten.
 - Die Vorschau ist reine Optik und deutlich als Vorschau markiert.
 
-### 15.5 Technik
+### 16.5 Technik
 - **Gamepass-Besitz** prüft nur der Server (`MarketplaceService:UserOwnsGamePassAsync` beim Join,
   `PromptGamePassPurchaseFinished` nach dem Kauf).
 - **Developer Products** laufen über `ProcessReceipt`: Die PurchaseId wird im Profil gemerkt,
@@ -519,13 +659,13 @@ Jedes Angebot kommt höchstens **einmal** als Popup, danach steht es nur noch im
 - **Vorschau** läuft nur auf dem Client: Skin-Teile lokal klonen, beim Schließen wieder entfernen.
   Andere Spieler sehen davon nichts.
 
-## 16. 📣 Werbung & Wachstum
+## 17. 📣 Werbung & Wachstum
 
 **Grundregel:** Werbung bringt Leute ins Spiel, ob sie bleiben, entscheidet das Spiel. Deshalb
 erst messen, ob es Spaß macht, und dann Geld ausgeben. Werbung für ein Spiel, das die Leute
 nach 2 Minuten wieder verlassen, ist verbranntes Geld.
 
-### 16.1 Kennzahlen, bevor Geld fließt
+### 17.1 Kennzahlen, bevor Geld fließt
 Diese Werte zeigt das Creator Dashboard (Analytics). Die Ziele sind Faustregeln aus der
 Community, keine offiziellen Roblox-Werte.
 
@@ -536,7 +676,7 @@ Community, keine offiziellen Roblox-Werte.
 | Ø Session-Länge | wie lange ein Besuch dauert | ≥ 10 min |
 | Erster Kauf | Anteil, der in der ersten Minute etwas kauft | ≥ 90 % |
 
-### 16.2 Werbeformen bei Roblox (Ads Manager)
+### 17.2 Werbeformen bei Roblox (Ads Manager)
 
 | Format | Wo es erscheint | Wofür wir es nutzen |
 | --- | --- | --- |
@@ -553,29 +693,29 @@ Community, keine offiziellen Roblox-Werte.
 - Zum Mindestbudget widersprechen sich die Quellen (von ca. 1 Ad Credit bis 5 $). Das ist für uns
   egal, weil wir sowieso mehr einplanen.
 
-### 16.3 Budget-Plan in Phasen
+### 17.3 Budget-Plan in Phasen
 
 | Phase | Wann | Budget | Was passiert | Weiter, wenn … |
 | --- | --- | --- | --- | --- |
 | **0 Vorbereitung** | vor Launch | 0 € | Icon, 3–5 Thumbnails, kurzer Trailer, Beschreibung, Roblox-Gruppe, Discord | alles fertig |
-| **1 Soft-Launch** | Woche 1–2 | 0 € | Freunde, Gruppe, Devlog-Clips auf TikTok / YouTube Shorts, Einladungs-System läuft | Kennzahlen aus 16.1 erreicht |
+| **1 Soft-Launch** | Woche 1–2 | 0 € | Freunde, Gruppe, Devlog-Clips auf TikTok / YouTube Shorts, Einladungs-System läuft | Kennzahlen aus 17.1 erreicht |
 | **2 Testkampagne** | ca. Woche 3 | 50–100 $ | Sponsored Experiences, 10–20 $/Tag für 3–5 Tage, 2–3 Icon-Varianten gegeneinander | Klickrate ok **und** Werbe-Spieler bleiben ähnlich lange wie die anderen |
-| **3 Launch-Push** | zusammen mit großem Update/Event | 300–500 $ | 1–2 Wochen Sponsored + Search Ads | Einnahmen pro Spieler ≥ Kosten pro Spieler |
+| **3 Launch-Push** | zusammen mit dem Update „Sturmwolken“ (Mini-Bosse) | 300–500 $ | 1–2 Wochen Sponsored + Search Ads | Einnahmen pro Spieler ≥ Kosten pro Spieler |
 | **4 Skalieren** | nur wenn es sich rechnet | flexibel | Budget erhöhen, solange ein Spieler mehr einbringt, als er kostet | – |
 
 **Gesamt bis inkl. Phase 3: ca. 350–600 $.** Ohne Gamepässe oder Developer Products kommt das
-Geld nicht zurück. Deshalb kommen die Gamepässe aus Abschnitt 15 schon zum Launch.
+Geld nicht zurück. Deshalb kommen die Gamepässe aus Abschnitt 16 schon zum Launch.
 
-### 16.4 Was eine Anzeige gut macht
+### 17.4 Was eine Anzeige gut macht
 - **Icon und Thumbnail entscheiden über den Klick:** bunte Insel, große Zahlen, ein goldener Drop,
   wenig Text, auf dem Handy gut lesbar. Varianten testen und die beste behalten.
 - **Die erste Minute muss sitzen.** Wer über Werbung kommt, kennt das Spiel nicht. Erster Kauf in
   unter 20 s, und in den ersten 2 Minuten kommt garantiert ein goldener Drop („Anfängerglück“).
 - **Timing:** Werbung zusammen mit einem Update oder Event schalten. Dann ist im Spiel was los, und
   die Roblox-Empfehlungen achten stark darauf, wie lange Spieler bleiben.
-- **Ehrlich bleiben:** nur zeigen, was es im Spiel wirklich gibt (siehe Abschnitt 7).
+- **Ehrlich bleiben:** nur zeigen, was es im Spiel wirklich gibt (siehe Abschnitt 8).
 
-### 16.5 Kostenlose Kanäle (laufen immer parallel)
+### 17.5 Kostenlose Kanäle (laufen immer parallel)
 - **Devlog-Clips:** „Ich baue ein Roblox-Spiel, Tag 1“ auf TikTok / YouTube Shorts.
   Kostet nichts und baut schon vor dem Launch Fans auf.
 - **Roblox-Gruppe + Discord** für Update-Ankündigungen und Feedback.
@@ -583,7 +723,7 @@ Geld nicht zurück. Deshalb kommen die Gamepässe aus Abschnitt 15 schon zum Lau
 - **Kleine Roblox-YouTuber/Streamer** anschreiben und ihnen einen Code für exklusive Deko geben.
   Ein Code-System kommt dafür in den Ideen-Pool.
 
-## 17. ✅ Entscheidungen
+## 18. ✅ Entscheidungen
 
 | # | Frage | Entscheidung |
 | --- | --- | --- |
@@ -592,15 +732,16 @@ Geld nicht zurück. Deshalb kommen die Gamepässe aus Abschnitt 15 schon zum Lau
 | 3 | Spieler pro Server | **6** |
 | 4 | Speichern | **ProfileStore** |
 | 5 | Plattform | **Mobile zuerst** |
-| 6 | Models | **Erst Platzhalter aus Code**, echte Models ersetzen sie später (siehe Abschnitt 8, Punkt 9) |
+| 6 | Models | **Erst Platzhalter aus Code**, echte Models ersetzen sie später (siehe Abschnitt 9, Punkt 9) |
 | 7 | Easter Eggs | alle **10** aus Abschnitt 6 |
-| 8 | Monetarisierung | Gamepässe zum Launch, mit Gratis-Probe und Vorschau (Abschnitt 15) |
-| 9 | Shop | wie in 15.3, Skins: **Kristall, Lava, Candy, Neon** |
-| 10 | Werbebudget | ca. **350–600 $** bis inkl. Launch-Push (Abschnitt 16) |
+| 8 | Monetarisierung | Gamepässe zum Launch, mit Gratis-Probe und Vorschau (Abschnitt 16) |
+| 9 | Shop | wie in 16.3, Skins: **Kristall, Lava, Candy, Neon** |
+| 10 | Werbebudget | ca. **350–600 $** bis inkl. Launch-Push (Abschnitt 17) |
+| 11 | Mini-Bosse | **5 Bosse, Ausrüstung, Loot** (Abschnitt 7). Zeitpunkt: Vorschlag ist das große Update nach dem Soft-Launch, **noch zu bestätigen** |
 
-Damit ist nichts mehr offen. Nächster Schritt wäre **M0 (Setup)**, sobald gebaut werden soll.
+Offen ist nur noch der Zeitpunkt der Mini-Bosse (Punkt 11). Nächster Schritt wäre **M0 (Setup)**, sobald gebaut werden soll.
 
-## 18. Quellen (Stand Dezember 2026)
+## 19. Quellen (Stand Dezember 2026)
 
 - Roblox Creator Docs – Friend referral system: https://create.roblox.com/docs/production/promotion/referral-system
 - Roblox Creator Docs – Player invite prompts: https://create.roblox.com/docs/production/promotion/invite-prompts
