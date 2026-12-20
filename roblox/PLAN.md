@@ -60,11 +60,12 @@ kommt regelmäßig an den nächsten Kauf-Buttons vorbei.
 - Shop mit Gamepässen, Gratis-Probe und Vorschau auf der eigenen Insel (siehe 16), live zum Launch
 - Saison-Events nach Datum (Schnee im Dezember, Kürbisse an Halloween)
 
-### Großes Update „Sturmwolken“ (nach dem Soft-Launch, zum Werbe-Push)
+### Version 1.3 „Sturmwolken“ (vor dem Soft-Launch)
 - Boss-Wolke mit den ersten 2 Mini-Bossen (Rost-Golem, Sturmkrähe) (siehe 7)
 - Ausrüstung mit 3 Slots, Werkbank zum Craften und Verschmelzen
 - Loot mit Seltenheiten, Glücks-Garantie und Lichtsäulen-Moment
-- Weitere Bosse (Lava-Schnecke, Kristall-Wächter, Wolkenkönig) kommen als eigene Updates
+- Weitere Bosse kommen als eigene Updates nach dem Launch. Das erste davon (Lava-Schnecke)
+  ist der Anlass für den Werbe-Push.
 
 ### Später (Ideen-Pool, nicht festgelegt)
 - Kleine Quests
@@ -574,13 +575,16 @@ Belohnung entscheidet trotzdem nur der Server beim Join des Freundes.
 | **M4** | Rebirth + Balancing | erster Durchlauf ~45–60 min, Rebirth fühlt sich lohnend an |
 | **M5** | Überraschungen | goldene Drops, Sternschnuppen, Himmelskisten, Offline-Einnahmen, Tageskalender |
 | **M6** | Geheimnisse + Zusammen spielen | Sammelbuch, die ersten 5 Easter Eggs mit Badges, Freundes-Bonus, Server-Ziele, Likes |
-| **M7** | Soft-Launch | Shop mit Probe und Vorschau live, veröffentlicht, Einladungs-System live getestet (geht erst ab 1 Tag live), Kennzahlen aus Abschnitt 17 werden gemessen |
-| **M8** | Update „Sturmwolken“ | Boss-Wolke, Rost-Golem + Sturmkrähe, Ausrüstung, Werkbank, Loot-Moment, Kampf auf dem Handy getestet |
-| **M9** | Werbung | Retention-Ziele erreicht, Testkampagne, dann Launch-Push **zusammen mit dem Update „Sturmwolken“** (Abschnitt 17) |
-| **M10+** | Boss-Updates | je ein neuer Boss pro Update: Lava-Schnecke, Kristall-Wächter, Wolkenkönig |
+| **M7** | Mini-Bosse „Sturmwolken“ | Boss-Wolke, Rost-Golem + Sturmkrähe, Ausrüstung, Werkbank, Loot-Moment, Kampf auf dem Handy getestet |
+| **M8** | Soft-Launch | Shop mit Probe und Vorschau live, Mini-Bosse drin, veröffentlicht, Einladungs-System live getestet (geht erst ab 1 Tag live), Kennzahlen aus Abschnitt 17 werden gemessen |
+| **M9** | Werbung | Retention-Ziele erreicht, Testkampagne, dann Launch-Push **zusammen mit dem Boss-Update „Lava-Schnecke“** (Abschnitt 17) |
+| **M10+** | Boss-Updates | je ein neuer Boss pro Update: Lava-Schnecke (zum Push), dann Kristall-Wächter, Wolkenkönig |
 
 Reihenfolge ist bewusst: **erst Loop, dann Speichern, dann Content, dann Überraschungen.**
 Basis-Juice kommt aber schon in M1, weil man ohne ihn nicht beurteilen kann, ob der Loop Spaß macht.
+Die Mini-Bosse kommen vor dem Soft-Launch, damit die gemessenen Kennzahlen schon das ganze Spiel
+zeigen. Das macht den Weg bis zum Launch spürbar länger, weil Boss-KI, Kampf und Inventar der
+größte Brocken im Plan sind.
 
 ## 16. 💎 Monetarisierung: Ausprobieren statt Anpreisen
 
@@ -700,7 +704,7 @@ Community, keine offiziellen Roblox-Werte.
 | **0 Vorbereitung** | vor Launch | 0 € | Icon, 3–5 Thumbnails, kurzer Trailer, Beschreibung, Roblox-Gruppe, Discord | alles fertig |
 | **1 Soft-Launch** | Woche 1–2 | 0 € | Freunde, Gruppe, Devlog-Clips auf TikTok / YouTube Shorts, Einladungs-System läuft | Kennzahlen aus 17.1 erreicht |
 | **2 Testkampagne** | ca. Woche 3 | 50–100 $ | Sponsored Experiences, 10–20 $/Tag für 3–5 Tage, 2–3 Icon-Varianten gegeneinander | Klickrate ok **und** Werbe-Spieler bleiben ähnlich lange wie die anderen |
-| **3 Launch-Push** | zusammen mit dem Update „Sturmwolken“ (Mini-Bosse) | 300–500 $ | 1–2 Wochen Sponsored + Search Ads | Einnahmen pro Spieler ≥ Kosten pro Spieler |
+| **3 Launch-Push** | zusammen mit dem ersten Boss-Update (Lava-Schnecke) | 300–500 $ | 1–2 Wochen Sponsored + Search Ads | Einnahmen pro Spieler ≥ Kosten pro Spieler |
 | **4 Skalieren** | nur wenn es sich rechnet | flexibel | Budget erhöhen, solange ein Spieler mehr einbringt, als er kostet | – |
 
 **Gesamt bis inkl. Phase 3: ca. 350–600 $.** Ohne Gamepässe oder Developer Products kommt das
@@ -737,9 +741,9 @@ Geld nicht zurück. Deshalb kommen die Gamepässe aus Abschnitt 16 schon zum Lau
 | 8 | Monetarisierung | Gamepässe zum Launch, mit Gratis-Probe und Vorschau (Abschnitt 16) |
 | 9 | Shop | wie in 16.3, Skins: **Kristall, Lava, Candy, Neon** |
 | 10 | Werbebudget | ca. **350–600 $** bis inkl. Launch-Push (Abschnitt 17) |
-| 11 | Mini-Bosse | **5 Bosse, Ausrüstung, Loot** (Abschnitt 7). Zeitpunkt: Vorschlag ist das große Update nach dem Soft-Launch, **noch zu bestätigen** |
+| 11 | Mini-Bosse | **5 Bosse, Ausrüstung, Loot** (Abschnitt 7). Zeitpunkt: **vor dem Soft-Launch** mit den ersten 2 Bossen, die anderen 3 als Updates danach |
 
-Offen ist nur noch der Zeitpunkt der Mini-Bosse (Punkt 11). Nächster Schritt wäre **M0 (Setup)**, sobald gebaut werden soll.
+Damit ist nichts mehr offen. Nächster Schritt wäre **M0 (Setup)**, sobald gebaut werden soll.
 
 ## 19. Quellen (Stand Dezember 2026)
 
