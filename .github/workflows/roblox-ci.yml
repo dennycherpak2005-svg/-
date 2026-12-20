@@ -1,0 +1,39 @@
+name: Roblox CI
+
+on:
+  push:
+    branches: [main]
+    paths: ["roblox/**", ".github/workflows/roblox-ci.yml"]
+  pull_request:
+    paths: ["roblox/**", ".github/workflows/roblox-ci.yml"]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: roblox
+    env:
+      STYLUA_VERSION: "2.7.0"
+      SELENE_VERSION: "0.33.0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache tools
+        id: cache-tools
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin
+          key: roblox-tools-stylua-${{ env.STYLUA_VERSION }}-selene-${{ env.SELENE_VERSION }}
+
+      - name: Install StyLua and Selene
+        if: steps.cache-tools.outputs.cache-hit != 'true'
+        run: |
+          cargo install stylua --version "$STYLUA_VERSION" --features luau --locked
+          cargo install selene --version "$SELENE_VERSION" --locked
+
+      - name: Check formatting
+        run: stylua --check src tests
+
+      - name: Lint
+        run: selene src tests
